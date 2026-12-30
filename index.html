@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Birthday Surprise 🎀</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+  --cream: #fff8ef;
+  --paper: #fffdf8;
+  --brown: #80604e;
+  --pink: #e9a9bb;
+  --soft-pink: #fce5eb;
+  --dark: #604638;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+  background-color: #f8eee5;
+  background-image: radial-gradient(#e5cdbd 1.3px, transparent 1.3px);
+  background-size: 22px 22px;
+  font-family: 'Quicksand', sans-serif;
+  color: var(--dark);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.skrin {
+  display: none;
+  width: min(91vw, 410px);
+  padding: 28px 21px;
+  margin: 12px 0;
+  background: var(--paper);
+  border: 2px solid #e5c9b9;
+  border-radius: 28px;
+  box-shadow: 0 12px 30px #80604e20;
+  position: relative;
+}
+
+.aktif {
+  display: block;
+  animation: masuk .55s ease both;
+}
+
+@keyframes masuk {
+  from { opacity: 0; transform: translateY(18px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+h2 {
+  font-family: 'Gaegu', cursive;
+  font-size: 35px;
+  line-height: 1.2;
+  color: #80604e;
+  margin: 13px 0;
+}
+
+p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #b28b7d;
+  font-weight: 700;
+}
+
+button {
+  border: 0;
+  border-radius: 50px;
+  padding: 12px 23px;
+  margin: 7px 3px;
+  background: #bc8990;
+  color: white;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #95666d;
+  transition: .2s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  background: #ca9aa2;
+}
+
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #95666d;
+}
+
+.besar {
+  background: transparent;
+  box-shadow: none;
+  font-size: 100px;
+  padding: 5px;
+  animation: envelope 2s infinite ease-in-out;
+}
+
+.besar:hover { background: transparent; }
+.besar:active { box-shadow: none; }
+
+@keyframes envelope {
+  0%,100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg) translateY(-5px); }
+}
+
+.decor {
+  color: #d5a9a7;
+  letter-spacing: 5px;
+  font-size: 17px;
+  margin: 12px 0;
+}
+
+.kad {
+  position: relative;
+  background: #fff0e9;
+  border-radius: 17px;
+  margin: 20px 5px;
+  padding: 27px 19px;
+  font-family: 'Gaegu', cursive;
+  font-size: 23px;
+  line-height: 1.45;
+  white-space: pre-line;
+  box-shadow: 0 5px 15px #80604e12;
+}
+
+.kad::before {
+  content: "🎀";
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 22px;
+}
+
+/* Progress */
+
+.progress {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin: 17px 0;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #e8d5d0;
+  border-radius: 20px;
+  transition: .3s;
+}
+
+.dot.active {
+  width: 23px;
+  background: #c88f9c;
+}
+
+/* Online friendship cards */
+
+.friend-card {
+  background: #fff3ef;
+  border: 1px dashed #e5b9b9;
+  border-radius: 18px;
+  padding: 19px 15px;
+  margin: 17px 3px;
+  text-align: left;
+  transition: .3s;
+}
+
+.friend-card:hover {
+  transform: rotate(-1deg);
+}
+
+.friend-card .emoji {
+  font-size: 32px;
+}
+
+.friend-card h3 {
+  font-family: 'Gaegu', cursive;
+  font-size: 24px;
+  margin: 8px 0;
+  color: #a16e76;
+}
+
+.friend-card p {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* Birthday letter */
+
+.letter {
+  background: #fff1e8;
+  border-radius: 15px;
+  padding: 25px 18px;
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+  line-height: 1.5;
+  white-space: pre-line;
+  text-align: left;
+}
+
+/* Bunny cafe */
+
+.bunny-area {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 12px;
+}
+
+.bunny {
+  position: relative;
+  width: 46%;
+  padding: 13px 5px;
+  border-radius: 20px;
+  box-shadow: none;
+  color: var(--dark);
+  background: #fff0f3;
+  border: 2px solid #f0d2d8;
+  margin: 0;
+  cursor: pointer;
+}
+
+.bunny:hover {
+  background: #ffe6ec;
+  transform: translateY(-5px);
+}
+
+.bunny.white {
+  background: #f6f5f1;
+  border-color: #e5e1d9;
+}
+
+.bunny.white:hover {
+  background: #eeece6;
+}
+
+.bunny-face {
+  font-size: 67px;
+  display: block;
+  position: relative;
+  line-height: 1.3;
+}
+
+.ribbon {
+  position: absolute;
+  top: -8px;
+  right: 17px;
+  font-size: 24px;
+  transform: rotate(15deg);
+}
+
+.bunny small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.tap-note {
+  color: #ad8990;
+  font-size: 11px;
+}
+
+#cakap {
+  background: #fff0f3;
+  border-radius: 15px;
+  padding: 13px;
+  min-height: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Gaegu', cursive;
+  font-size: 22px;
+  margin: 15px 0;
+}
+
+#baki {
+  background: #fff2eb;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 29px;
+  min-height: 53px;
+  margin: 12px 0;
+}
+
+.kek-visual {
+  font-size: 105px;
+  margin: 12px 0;
+  animation: float 2.5s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-7px); }
+}
+
+.confetti {
+  position: fixed;
+  top: -25px;
+  z-index: 20;
+  pointer-events: none;
+  font-size: 22px;
+  animation: jatuh 3.5s linear forwards;
+}
+
+@keyframes jatuh {
+  to {
+    transform: translateY(110vh) rotate(450deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  color: #b9a29a;
+  font-size: 10px;
+  margin-top: 22px;
+}
+
+#suapan {
+  position: fixed;
+  z-index: 30;
+  font-size: 40px;
+  pointer-events: none;
+}
+
+#sambung { display: none; }
+
+</style>
+</head>
+
+<body>
+
+<!-- 1. OPENING -->
+
+<div class="skrin aktif">
+
+  <div class="subtitle">a tiny digital gift for you</div>
+
+  <h2>For the sweetest person ever; <span id="nama1"></span> 🎀</h2>
+
+  <div class="decor">♡ ✧ ♡ ✧ ♡</div>
+
+  <button class="besar" onclick="pergi(1)">💌</button>
+
+  <p>Someone prepared a little surprise for you...</p>
+
+  <p><b>tap the envelope to open it! ♡</b></p>
+
+  <div class="footer">made with love & a little bit of silliness</div>
+
+</div>
+
+
+<!-- 2. DOA -->
+
+<div class="skrin">
+
+  <div class="subtitle">a little prayer for you</div>
+
+  <h2>Today is all about you! 🤍</h2>
+
+  <div class="kek-visual">🌷</div>
+
+  <div class="kad">
+    in 2027, semoga Allah sentiasa melindungi kau, mempermudahkan setiap urusan, kurniakan kesihatan yang baik dan melimpahkan rezeki serta kebahagiaan dalam hidup kau.
+
+    and semoga segala impian dan perkara baik yang kau usahakan dipermudahkan. Aamiin. 🤍
+  </div>
+
+  <button onclick="confetti(); pergi(2)">
+    Aamiin ya Rabbal Alamin 🤍
+  </button>
+
+  <div class="footer">may life always be gentle with you ♡</div>
+
+</div>
+
+
+<!-- 3. ONLINE FRIENDSHIP -->
+
+<div class="skrin">
+
+  <div class="subtitle">our little online world</div>
+
+  <h2>distance means nothing sometimes 💌</h2>
+
+  <div class="progress" id="progress"></div>
+
+  <div class="kad" id="friendship"></div>
+
+  <button onclick="nextFriend()">Next little thought ➜</button>
+
+  <div class="footer">different screens, same little friendship ♡</div>
+
+</div>
+
+
+<!-- 4. BIRTHDAY LETTER -->
+
+<div class="skrin">
+
+  <div class="subtitle">a letter just for you</div>
+
+  <h2>Happy Birthday, <span id="nama2"></span>! 🎂</h2>
+
+  <div class="decor">🌷 🎀 🌷</div>
+
+  <div class="letter" id="ucapan"></div>
+
+  <button onclick="confetti(); pergi(4)">
+    One more surprise? 👀
+  </button>
+
+  <div class="footer">with love, from your online friend ♡</div>
+
+</div>
+
+
+<!-- 5. BUNNY CAFE -->
+
+<div class="skrin">
+
+  <div class="subtitle">welcome to our little cafe</div>
+
+  <h2>Let's share some cake! 🍰</h2>
+
+  <p>Meet the two little birthday café bunnies!</p>
+
+  <div class="bunny-area">
+
+    <button class="bunny" onclick="talk('pink')">
+
+      <span class="bunny-face">
+        🐰
+        <span class="ribbon">🎀</span>
+      </span>
+
+      <small>Pink Bunny</small>
+
+    </button>
+
+    <button class="bunny white" onclick="talk('white')">
+
+      <span class="bunny-face">
+        🐰
+        <span class="ribbon">🎀</span>
+      </span>
+
+      <small>White Bunny</small>
+
+    </button>
+
+  </div>
+
+  <p class="tap-note">psst... try tapping the bunnies! ☝🏻</p>
+
+  <div id="cakap">
+    Pink Bunny: Hiii! Welcome to our cafe! 🎀
+  </div>
+
+  <div id="baki">🍰 🍰 🍰 🍰</div>
+
+  <p><b>Who's getting a bite?</b></p>
+
+  <button onclick="makan('pink')">
+    Feed Pink Bunny 🩷
+  </button>
+
+  <button onclick="makan('white')">
+    Feed White Bunny 🤍
+  </button>
+
+  <br>
+
+  <button id="sambung" onclick="pergi(0)">
+    Back to the beginning ♡
+  </button>
+
+  <div class="footer">thank you for visiting our little cafe 🎀</div>
+
+</div>
+
+
+<script>
+
+// ========================================
+// PERSONALIZE HERE
+// ========================================
+
+const NAMA = "Pasha";
+
+const FRIENDSHIP = [
+
+  {
+    emoji: "💬",
+    title: "a little notification",
+    text: "sometimes, a simple message can turn an ordinary day into a better one. Funny how someone behind a screen can become part of your daily life, right?"
+  },
+
+  {
+    emoji: "🌍",
+    title: "miles apart",
+    text: "we might be in different places, and we might not get to meet whenever we want. But hey, a little distance doesn't make a friendship any less meaningful."
+  },
+
+  {
+    emoji: "🧸",
+    title: "little things matter",
+    text: "random conversations, silly jokes, unexpected updates and the little moments in between. Here's to more of those!"
+  }
+
+];
+
+const UCAPAN = `Happiest birthday and sweet last teen to my shayang
+
+dah last teen siot kau. next year genap 6 tahun la ek kita kawan hihi. 
+aku harap one day kita dapat jugak, better late than never. teringin jugak nak
+gelak f2f dengan engkau sampai habis nafas, semoga tak mampus dah la WAHAHAHA.
+daripada kita punya borak immature kacip tah pape sampai la suddely kita dah mula 
+borak pasal adult stuff. im sobbing ges. tapi aku harap even if we both menuju ke
+arah kematangan, i hope we still can act immature to each other, kita tak malu 
+nak cerita benda benda bodoh, asking for each others opinion even for the smallest
+stuff ever. benda ni aku cakap setahun sekali je which is on your birthday; i hope
+we can be sisters, besties, gelpren, or apa apa je lah until jannah. tapi jangan ajak
+aku gay dah la eh. aku maunya sama cowoks. hihi.
+
+feel free to reach me out kalau kau ada problem nak cerita. aku punya customer service
+untuk kau open 25 hours tau. just reach me ot anytime. even tho aku busy, aku usahakan jugak
+untuk reply each of your text. minta maaf sepanjang kita kenal aku ada cakap benda yang
+mengguris hati ke, buat kau terasa ke. minta maaf daun keladi, insyaAllah aku buat lagi.
+hihi. honestly, aku tak pernah ada kawan yang rapat gila macam aku dengan kau. youre the first
+in million yang sanggup kutip aku. senang kata aku sayang kau angat angat muah muah.
+
+sorry la eh kalau rasa macam tengah baca article, kat coding payah nak cari emoji
+HAHAHHAHAHAH. apa apa pun enjoy kau punya last teen. semoga impian kau tercapai. cari kerja
+halal and cepat kaya (boleh lanje aku ipong promemeks nanti). pasal boipreng tu takpe la we,
+aku cuma doakan kau dapat jodoh kaya, tak baran, match energy kau, terima kau, sayang kau macam mana
+ dia sayang dia punya merc, haah aku doa laki kau ada merc rawr. one day, kalau aku dah,
+aku dah azam diri aku nak beli something untuk kau. something with the good quality because 
+you deserve the best among the best. takkan aku nak bagi kau hadiah cikai cikai en. tapi tu 
+la, kau doa aku cepat kayo mwehehehe.
+
+last, aku harap kau kekal dengan perangai tak waras kau. kau  tanpa kewarasan equals to the
+best day ever in my year. wow sweet nya aku. kau mesti sayang aku angat angat kan. aku sayang
+kau jugak. panjang dah ni weh, kang muak kau nanti HAHHAHAHAH I love you sha, semoga kau sentiasa dalam lindungan Allah. one year closer to death, tapi aku
+mohon kau jangan mati dulu okie? muah muah
+
+- love, mira imuts 🤍`;
+
+// ========================================
+// MAIN
+// ========================================
+
+const skrin = document.querySelectorAll(".skrin");
+
+const el = id => document.getElementById(id);
+
+el("nama1").textContent = NAMA;
+el("nama2").textContent = NAMA;
+el("ucapan").textContent = UCAPAN;
+
+let friendIndex = 0;
+
+function pergi(n) {
+
+  skrin.forEach((s, k) => {
+    s.classList.toggle("aktif", k === n);
+  });
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  if (n === 2) {
+    showFriend();
+  }
+
+}
+
+// ========================================
+// ONLINE FRIENDSHIP
+// ========================================
+
+function showFriend() {
+
+  const item = FRIENDSHIP[friendIndex];
+
+  el("friendship").textContent =
+    item.emoji + "\n" +
+    item.title + "\n\n" +
+    item.text;
+
+  el("progress").innerHTML = "";
+
+  FRIENDSHIP.forEach((_, index) => {
+
+    const dot = document.createElement("div");
+
+    dot.className = "dot";
+
+    if (index === friendIndex) {
+      dot.classList.add("active");
+    }
+
+    el("progress").appendChild(dot);
+
+  });
+
+}
+
+function nextFriend() {
+
+  friendIndex++;
+
+  if (friendIndex >= FRIENDSHIP.length) {
+
+    friendIndex = 0;
+    pergi(3);
+    return;
+
+  }
+
+  showFriend();
+
+}
+
+// ========================================
+// CONFETTI
+// ========================================
+
+function confetti() {
+
+  const emojis = [
+    "🎀", "🤍", "🌷", "✨", "🩷", "🐰"
+  ];
+
+  for (let i = 0; i < 35; i++) {
+
+    const c = document.createElement("div");
+
+    c.className = "confetti";
+
+    c.textContent = emojis[i % emojis.length];
+
+    c.style.left = Math.random() * 95 + "vw";
+
+    c.style.animationDelay = Math.random() * 1.2 + "s";
+
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 4500);
+
+  }
+
+}
+
+// ========================================
+// BUNNY CONVERSATIONS
+// ========================================
+
+const pinkTalk = [
+  "Hiii! I'm Pink Bunny! 🎀",
+  "Can I have some cake, pleaseee? 🥺",
+  "Hehehe you're so nice! 🩷",
+  "I love birthdays! Yayyy!",
+  "Don't forget to give me some cake!"
+];
+
+const whiteTalk = [
+  "hi Sha! I'm White Bunny! 🤍",
+  "Is that cake for me??",
+  "I'm a very good bunny, you know! Hehe.",
+  "Aww it's pretty girl's birthday today 🥹",
+  "I want cake tooooo!"
+];
+
+let pinkCount = 0;
+let whiteCount = 0;
+
+function talk(who) {
+
+  if (who === "pink") {
+
+    el("cakap").textContent =
+      "Pink Bunny: " +
+      pinkTalk[pinkCount % pinkTalk.length];
+
+    pinkCount++;
+
+  } else {
+
+    el("cakap").textContent =
+      "White Bunny: " +
+      whiteTalk[whiteCount % whiteTalk.length];
+
+    whiteCount++;
+
+  }
+
+}
+
+// ========================================
+// FEED THE BUNNIES
+// ========================================
+
+let kek = 4;
+let sibuk = false;
+
+function makan(who) {
+
+  if (sibuk) return;
+
+  if (kek === 0) {
+
+    el("cakap").textContent =
+      "Both Bunnies: Ala dah habis ke kek kitaaa?! 😭";
+
+    return;
+
+  }
+
+  sibuk = true;
+
+  const baki = el("baki");
+
+  const bunny = document.querySelector(
+    who === "pink" ? ".bunny:not(.white)" : ".bunny.white"
+  );
+
+  const mula = baki.getBoundingClientRect();
+
+  const akhir = bunny.getBoundingClientRect();
+
+  const s = document.createElement("div");
+
+  s.id = "suapan";
+
+  s.textContent = "🍰";
+
+  document.body.appendChild(s);
+
+  const startX = mula.left + mula.width / 2 - 20;
+  const startY = mula.top;
+
+  const endX = akhir.left + akhir.width / 2 - startX;
+  const endY = akhir.top + akhir.height / 2 - startY;
+
+  s.style.left = startX + "px";
+  s.style.top = startY + "px";
+
+  s.animate([
+
+    { transform: "translate(0,0) scale(1)" },
+
+    {
+      transform:
+      `translate(${endX}px,${endY}px) scale(.3)`
+    }
+
+  ], {
+
+    duration: 650,
+    easing: "ease-in-out",
+    fill: "forwards"
+
+  }).onfinish = () => {
+
+    s.remove();
+
+    kek--;
+
+    baki.textContent =
+      "🍰 ".repeat(kek) || "🍽️";
+
+    bunny.animate([
+
+      { transform: "scale(1)" },
+      { transform: "scale(1.2)" },
+      { transform: "scale(1)" }
+
+    ], 400);
+
+    if (kek === 0) {
+
+      el("cakap").textContent =
+        "Both Bunnies: alaa dah habis ke kek kitaaa?! 😭🍽️";
+
+      setTimeout(() => {
+
+        el("cakap").textContent =
+          "Pink Bunny: takpe! next time kita beli kek besar sikit! 🩷";
+
+      }, 2300);
+
+      setTimeout(() => {
+
+        el("cakap").textContent =
+          "White Bunny: YAYYY! happy last teen Shaaa! 🤍🎀";
+
+        confetti();
+
+      }, 4700);
+
+      el("sambung").style.display = "inline-block";
+
+    } else if (who === "pink") {
+
+      el("cakap").textContent =
+        "Pink Bunny: yummyyy! thankiee! 🩷";
+
+    } else {
+
+      el("cakap").textContent =
+        "White Bunny: hehehe i love cakee! 🤍";
+
+    }
+
+    sibuk = false;
+
+  };
+
+}
+
+</script>
+
+</body>
+</html>
